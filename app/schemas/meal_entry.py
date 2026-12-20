@@ -4,6 +4,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from app.models.meal_entry import MealCategory
 from app.schemas.product import ProductRead
+from app.schemas.user_profile import NutritionTargets
 
 
 class MealEntryBase(BaseModel):
@@ -45,12 +46,7 @@ class DailyTotals(BaseModel):
 class DailySummary(BaseModel):
     entry_date: date
     totals: DailyTotals
-    targets: "NutritionTargets | None" = None
+    targets: NutritionTargets | None = None
     remaining_kcal: float | None = None
     over_limit: bool = False
     entries: list[MealEntryRead]
-
-
-from app.schemas.user_profile import NutritionTargets  # noqa: E402
-
-DailySummary.model_rebuild()
